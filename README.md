@@ -47,7 +47,8 @@ src/
 │   ├── Layout.astro             # Layout público
 │   └── AdminLayout.astro        # Layout del panel admin
 ├── lib/
-│   ├── supabase.ts              # Clientes Supabase (anon + admin)
+│   ├── supabase.ts              # Clientes Supabase (anon, solo lectura)
+│   ├── supabaseAdmin.ts         # Cliente con service role, solo para /admin
 │   └── utils.ts                 # Utilidades (optimización de imágenes)
 ├── styles/
 │   └── global.css
@@ -61,7 +62,7 @@ db/
 
 ## Base de datos
 
-10 tablas en Supabase, todas con RLS habilitado (lectura pública, escritura solo autenticados):
+10 tablas en Supabase, todas con RLS habilitado (lectura pública, escritura solo desde el servidor con la service role key):
 
 | Tabla | Descripción |
 |---|---|
@@ -76,7 +77,7 @@ db/
 | `contact` | Datos de contacto (key-value: email, mapa, footer) |
 | `faqs` | Preguntas frecuentes |
 
-El schema completo está en `db/schema.sql`.
+El schema completo está en `db/schema.sql` y los cambios a aplicar sobre la base existente en `db/migrations/`.
 
 **Storage**: Bucket `images` en Supabase Storage con carpetas `slider/`, `gallery/`, `activities/`, `team/`.
 
@@ -87,7 +88,7 @@ El schema completo está en `db/schema.sql`.
 - Login con email/password via Supabase Auth (`/admin/login`)
 - El middleware (`src/middleware.ts`) protege todas las rutas `/admin/*` excepto `/admin/login`
 - Las sesiones se manejan con cookies httpOnly (`sb-access-token`, `sb-refresh-token`)
-- Para las operaciones de escritura se usa el cliente `supabaseAdmin` (service role key) que bypasea RLS
+- Para las operaciones de escritura se usa el cliente `supabaseAdmin` (service role key) que bypasea RLS. Si `SUPABASE_SERVICE_ROLE_KEY` falta o es la anon key, las páginas de edición devuelven error en lugar de perder cambios
 
 ### Funcionalidades
 

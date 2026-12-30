@@ -1,7 +1,7 @@
 -- ==============================================
 -- Geriátricos Barracas — Schema completo
 -- Refleja el estado real de la base en Supabase
--- Última actualización: 2026-03-28
+-- Última actualización: 2026-12-30 (con db/migrations aplicadas)
 -- ==============================================
 
 -- Slider (hero carousel)
@@ -107,33 +107,29 @@ alter table contact enable row level security;
 alter table faqs enable row level security;
 
 -- Lectura pública
-create policy "public read" on slider for select using (true);
-create policy "public read" on residences for select using (true);
-create policy "public read" on services for select using (true);
-create policy "public read" on activities for select using (true);
-create policy "public read" on gallery for select using (true);
-create policy "public read" on team for select using (true);
-create policy "public read" on objectives for select using (true);
-create policy "public read" on contact for select using (true);
-create policy "public read" on faqs for select using (true);
+create policy "slider_select" on slider for select using (true);
+create policy "residences_select" on residences for select using (true);
+create policy "services_select" on services for select using (true);
+create policy "activities_select" on activities for select using (true);
+create policy "gallery_select" on gallery for select using (true);
+create policy "team_select" on team for select using (true);
+create policy "objectives_select" on objectives for select using (true);
+create policy "contact_select" on contact for select using (true);
+create policy "faqs_select" on faqs for select using (true);
 
--- gallery_subcategories: lectura pública, escritura abierta (admin usa service role)
 create policy "gc_select" on gallery_subcategories for select using (true);
-create policy "gc_insert" on gallery_subcategories for insert with check (true);
-create policy "gc_delete" on gallery_subcategories for delete using (true);
 
--- Escritura solo para usuarios autenticados
-create policy "auth write" on slider for all using (auth.role() = 'authenticated');
-create policy "auth write" on residences for all using (auth.role() = 'authenticated');
-create policy "auth write" on services for all using (auth.role() = 'authenticated');
-create policy "auth write" on activities for all using (auth.role() = 'authenticated');
-create policy "auth write" on gallery for all using (auth.role() = 'authenticated');
-create policy "auth write" on team for all using (auth.role() = 'authenticated');
-create policy "auth write" on objectives for all using (auth.role() = 'authenticated');
-create policy "auth write" on contact for all using (auth.role() = 'authenticated');
-create policy "auth write" on faqs for all using (auth.role() = 'authenticated');
+-- Escritura: ninguna política para anon ni authenticated.
+-- El admin escribe desde el servidor con la service role key, que saltea RLS.
+revoke insert, update, delete, truncate on
+  slider, residences, services, activities, gallery,
+  gallery_subcategories, team, objectives, contact, faqs
+from anon, authenticated;
 
 -- ==============================================
 -- Storage: crear bucket "images" con acceso público
 -- (hacer desde el dashboard de Supabase)
+-- Sin políticas de escritura en storage.objects: las subidas usan service role.
 -- ==============================================
+
+create policy "images_select" on storage.objects for select using (bucket_id = 'images');
