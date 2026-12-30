@@ -6,6 +6,13 @@ import { supabase, supabaseAdmin } from '../../lib/supabase';
 let errorMsg = '';
 const successMsg = Astro.url.searchParams.get('ok') ? 'Cambios guardados correctamente.' : '';
 
+// gallery.category is no longer shown anywhere, but the database still requires it.
+function legacyCategory(residence: string): string {
+  if (residence === 'Le-Sa') return 'Lesa';
+  if (residence === 'Rincón del Sur') return 'Rincon';
+  return 'Momentos';
+}
+
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   const action = form.get('action') as string;
@@ -61,7 +68,7 @@ if (Astro.request.method === 'POST') {
         errorMsg = `Error al subir la imagen: ${uploadError.message}`;
       } else {
         const { data: { publicUrl } } = supabaseAdmin.storage.from('images').getPublicUrl(filename);
-        const { error } = await supabaseAdmin.from('gallery').insert({ title, residence, subcategory, image_url: publicUrl });
+        const { error } = await supabaseAdmin.from('gallery').insert({ title, residence, subcategory, category: legacyCategory(residence), image_url: publicUrl });
         if (error) errorMsg = `Error al guardar: ${error.message}`;
         else return Astro.redirect('/admin/galeria?ok=1');
       }
