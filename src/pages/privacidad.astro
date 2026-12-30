@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { supabase } from '../lib/supabase';
+
+const { data } = await supabase.from('contact').select('value').eq('key', 'email').maybeSingle();
+const email = data?.value;
+---
+
+<Layout
+  title="Política de privacidad | Geriátricos Barracas"
+  description="Qué datos personales usa Geriátricos Barracas, para qué y cómo pedir que se corrijan o se borren."
+>
+  <main class="max-w-3xl mx-auto px-4 py-12">
+    <a href="/" class="text-terracotta hover:underline text-sm">← Volver al inicio</a>
+    <h1 class="font-heading font-800 text-3xl md:text-4xl text-sage mt-6 mb-2">Política de privacidad</h1>
+    <p class="text-warm-gray text-sm mb-10">Última actualización: 30 de diciembre de 2026</p>
+
+    <div class="flex flex-col gap-8 leading-relaxed [&_h2]:font-heading [&_h2]:font-700 [&_h2]:text-sage [&_h2]:text-xl [&_h2]:mb-2 [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mb-1">
+      <section>
+        <h2>Quiénes somos</h2>
+        <p>
+          Geriátricos Barracas son las residencias para adultos mayores Le-Sa y Rincón del Sur, en Barracas, Ciudad de
+          Buenos Aires. Esta política explica qué datos personales usamos en este sitio y en nuestro asistente de WhatsApp.
+        </p>
+      </section>
+
+      <section>
+        <h2>Este sitio</h2>
+        <ul>
+          <li>
+            Si completás el formulario de contacto, recibimos tu nombre, email, teléfono y mensaje, y los usamos sólo para
+            responderte. El envío se hace a través de Web3Forms.
+          </li>
+          <li>Medimos las visitas de forma agregada con Vercel, sin cookies de seguimiento.</li>
+          <li>El mapa y las tipografías se cargan desde Google, que recibe tu dirección IP al mostrarlos.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>El asistente de WhatsApp</h2>
+        <p class="mb-2">
+          Es una herramienta interna: la usan sólo las personas autorizadas por la administración para registrar pagos,
+          compras y turnos en nuestro sistema. Los mensajes de otros números se descartan.
+        </p>
+        <ul>
+          <li>Usa el número y los textos, fotos y documentos que esas personas le mandan.</li>
+          <li>
+            Los mensajes pasan por WhatsApp (Meta) y los interpreta un servicio de inteligencia artificial (Claude, de
+            Anthropic), que puede conservarlos hasta 30 días.
+          </li>
+          <li>
+            De cada conversación guardamos sólo los últimos mensajes, para poder seguirla, y un registro de quién cargó
+            cada dato.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Con quién los compartimos</h2>
+        <p>
+          No vendemos datos personales ni los usamos para publicidad. Sólo los reciben los proveedores que hacen funcionar
+          estos servicios, algunos con servidores fuera de la Argentina, o una autoridad cuando la ley lo exige.
+        </p>
+      </section>
+
+      <section>
+        <h2>Tus derechos</h2>
+        <p class="mb-2">
+          Podés pedir ver, corregir o borrar tus datos, según la Ley 25.326 de Protección de los Datos Personales.
+          {email && (<>Escribinos a <a href={`mailto:${email}`} class="text-terracotta hover:underline">{email}</a>.</>)}
+        </p>
+        <p>
+          La Agencia de Acceso a la Información Pública, órgano de control de esa ley, recibe las denuncias y reclamos de
+          quienes consideren afectados sus derechos por el incumplimiento de las normas de protección de datos personales.
+        </p>
+      </section>
+    </div>
+  </main>
+</Layout>

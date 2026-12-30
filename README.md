@@ -16,6 +16,7 @@ Sitio web de Geriátricos Barracas (residencias Le-Sa y Rincón del Sur). Origin
 src/
 ├── pages/
 │   ├── index.astro              # Página pública (landing, una sola página)
+│   ├── privacidad.astro         # Política de privacidad (la exige Meta para el bot de WhatsApp)
 │   └── admin/
 │       ├── login.astro          # Login con Supabase Auth
 │       ├── logout.ts            # Cierra sesión (borra cookies)
