@@ -1,7 +1,8 @@
 ---
 import AdminLayout from '../../layouts/AdminLayout.astro';
 import AdminSaveAll from '../../components/AdminSaveAll.astro';
-import { supabase, supabaseAdmin } from '../../lib/supabase';
+import { supabase } from '../../lib/supabase';
+import { supabaseAdmin } from '../../lib/supabaseAdmin';
 
 let errorMsg = '';
 const successMsg = Astro.url.searchParams.get('ok') ? 'Cambios guardados correctamente.' : '';
