@@ -118,7 +118,7 @@ const { data: photos } = await supabase
       {(categories ?? []).map(c => (
         <div class="flex items-center gap-1.5 bg-sage/10 text-sage rounded-full pl-4 pr-1 py-1.5 text-sm font-medium">
           <span>{c.name}</span>
-          <form method="POST" class="inline" onsubmit="return confirm('¿Eliminar esta categoría? Las fotos asociadas quedarán como \"Otros\".')">
+          <form method="POST" class="inline" onsubmit="return confirm('¿Eliminar esta categoría? Las fotos asociadas quedarán como &quot;Otros&quot;.')">
             <input type="hidden" name="action" value="delete_category" />
             <input type="hidden" name="category_id" value={c.id} />
             <input type="hidden" name="category_name" value={c.name} />
